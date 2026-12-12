@@ -1,6 +1,7 @@
+"""
+현재 입력되어있는 ec2,rds의 instance id는 유지하고 있지 않다.
+"""
 import boto3 # aws를 코드로 제어할 수 있게 해주는 라이브러리
-
-
 
 class AwsManager: # AWSManager 객체를 만들어 각각의 aws 기능들을 제어
     def __init__(self, region='ap-northeast-2'): # 변수들 초기화
