@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A personal DevOps learning log (Korean-language), not a deployable application. It mixes standalone practice scripts, Terraform IaC, and markdown notes. There is no build system, test suite, linter config, or dependency manifest. Write docs, comments, and TIL entries in Korean to match the existing content.
+A personal DevOps learning log (Korean-language), not a deployable application. It mixes standalone practice scripts, Terraform IaC, and markdown notes. There is no build system, test suite, linter config, or dependency manifest. Write docs and comments in Korean to match the existing content. TIL entries are written in English from 2026-12-21 (daily, ~10 sentences); older Korean TIL files stay as they are.
 
-- `python/` — standalone boto3/psutil/requests scripts, each run directly (`python python/<script>.py`). Most are interactive (`input()`) and act on **real AWS resources** as soon as they run (start/stop EC2 and RDS, S3 upload/delete). Don't execute them to "test" a change without the user's OK. The EC2/RDS IDs hardcoded in them now point to deleted resources, so those scripts can't run as-is.
+- `python/` — standalone boto3/psutil/requests scripts, each run directly (`python python/<script>.py`). Some act on **real AWS resources** (start/stop EC2 and RDS, S3 upload/delete). Don't execute them to "test" a change without the user's OK. `rds_monitor.py` has its start/stop calls commented out (describe only). `aws_manager.py` branches explicitly on start/stop/upload/delete and only prints a message for other input. The EC2/RDS IDs hardcoded in them point to deleted resources, so those scripts can't run as-is.
 - `bash/` — small shell practice scripts.
 - `terraform/` — root module that calls `modules/vpc` and `modules/ec2`.
 - `aws/` — per-service notes (VPC, EC2, RDS, S3, IAM, CloudWatch).
@@ -45,7 +45,7 @@ python python/terraform_boto3.py
 ## Architecture notes
 
 - **Region:** everything is hardcoded to `ap-northeast-2` (Seoul), both the Terraform provider and every boto3 client.
-- **Terraform data flow:** root `main.tf` passes `module.vpc.vpc_id` / `module.vpc.subnet_id` into the `ec2` module. The VPC module builds a single public subnet with an IGW, a route table, and an association. The EC2 module owns its security group (22 and 80 open to 0.0.0.0/0) and a fixed AMI. Modules don't declare their own `terraform`/`provider` blocks. A module variable without a `default` is required and must be passed from the root.
+- **Terraform data flow:** root `main.tf` passes `module.vpc.vpc_id` / `module.vpc.subnet_id` into the `ec2` module. The VPC module builds a single public subnet with an IGW, a route table, and an association. The EC2 module owns its security group (22 restricted to `ssh_allowed_cidr`, passed from root `my_ip_cidr` in the gitignored `terraform.tfvars`; 80 open to 0.0.0.0/0) and a fixed AMI. Modules don't declare their own `terraform`/`provider` blocks. A module variable without a `default` is required and must be passed from the root.
 - **Terraform → Python link:** `python/terraform_boto3.py` shells out to `terraform output instance_id` in `terraform/` and then queries that instance with boto3. That only works if the **root** module exposes `instance_id`. Right now `terraform/outputs.tf` is empty, and only `modules/ec2/outputs.tf` defines it. To fix this, re-export it at the root (`value = module.ec2.instance_id`).
 - `terraform/variables.tf` holds stale root variables (`instance_type`, plus `subnet_id` with a hardcoded old subnet ID) that `main.tf` doesn't use. `main.tf` passes literals into the modules instead.
 - **Hardcoded resource identifiers** across the Python scripts: EC2 `i-0e36eada750cf6cab` (deleted), RDS `jinchul-db` (deleted), S3 bucket `jinchul-devops-bucket`.
@@ -65,9 +65,16 @@ python python/terraform_boto3.py
 ## AWS 권한
 - 기본 프로필은 claude-readonly (조회 전용)
 - default 프로필(IAM 사용자 jinchul-dev, 쓰기 권한)은 내가 명시적으로 요청할 때만 사용
-- terraform apply / destroy, 리소스 생성·삭제는 실행 전 반드시 확인 받기
+- terraform apply / destroy, 리소스 생성·삭제는 Claude가 실행하지 않는다
 - python/ 스크립트는 실제 AWS 리소스를 건드리므로 내 승인 없이 실행 금지
 
 ## 작업 방식
+- 코드·문서 수정은 내가 직접 한다. 파일 수정은 내가 요청할 때만. 기본은 방향을 먼저 주고, 내가 막히면 힌트
 - 요구사항이 모호하면 코드 작성 전에 질문
+- 터미널 작업은 명령어 하나씩, 결과 확인 후 다음 단계
+- 문제가 생기면 고치기 전에 증거부터: 상태·로그 확인 → 원인 → 조치
+- Terraform은 plan까지만 실행. apply / destroy는 내가 실행
+- 커밋 메시지는 대신 쓰지 않는다. 내가 쓴 걸 검토만 (prefix: 명령형 소문자, 50자 이내)
+- push는 내가 실행
+- 진단 CLI부터는 feature 브랜치 → PR로 작업
 - 완료 처리 전에 검증 명령어와 결과 제시
