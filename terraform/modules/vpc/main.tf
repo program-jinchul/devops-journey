@@ -2,7 +2,7 @@ resource "aws_vpc" "main" {
   cidr_block = var.vpc_cidr
 
   tags = {
-    Name = "jinchul-vpc-tf"
+    Name = "jinchul-vpc"
   }
 }
 
@@ -11,7 +11,7 @@ resource "aws_subnet" "main_subnet" {
   cidr_block        = var.subnet_cidr
   availability_zone = var.availability_zone
   tags = {
-    Name = "jinchul-public-subnet-tf"
+    Name = "jinchul-public-subnet"
   }
 }
 
@@ -19,7 +19,7 @@ resource "aws_internet_gateway" "main_internet_gateway" {
   vpc_id = aws_vpc.main.id
 
   tags = {
-    Name = "jinchul-internet-gateway-tf"
+    Name = "jinchul-internet-gateway"
   }
 }
 
@@ -32,7 +32,7 @@ resource "aws_route_table" "main_route_table" {
   }
 
   tags = {
-    Name = "jinchul-route-table-tf"
+    Name = "jinchul-route-table"
   }
 }
 
