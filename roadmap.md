@@ -9,11 +9,12 @@
 ## 완료한 것
 - [x] 레포 정리 (2026-11-17): README 과장 수정, 위험 스크립트 안전조치, broken-baseline 태그
 - [x] 프로젝트 세팅 (2026-12-12): 지침, roadmap, infra-state, CLAUDE.md 갱신, Issues 4개, TIL 템플릿
+- [x] Terraform 수정 (2026-12-21): 퍼블릭 IP, key_name, user_data(Nginx), 루트 outputs, 안 쓰는 변수·Name 태그 정리. apply → curl → destroy 검증, 포스트모템(<폴더>/)
 
 ## 일정
 | 주차 | 기간 | 내용 |
 |---|---|---|
-| 0 | 12/18~20 | Terraform 수정, Claude Code UI 수정 |
+| 0 | 12/18~20 → 12/21 완료 (1주차와 병행) | Terraform 수정, Claude Code UI 수정(아직 안함)
 | 1~2 | 12/21~1/2 | SAA 강의·실습, tmux 기본 |
 | 3 | 1/3~13 | 여행. 영어는 Anki와 retell만 |
 | 4~5 | 1/14~24 | SAA + 모의고사 |
@@ -66,3 +67,4 @@ GitHub Issues로 관리 (4개 등록됨, 2026-12-12)
 | 날짜 | 한 것 | 막힌 것 | 다음 |
 |---|---|---|---|
 | 2026-12-12 | 프로젝트 세팅 완료 (지침, roadmap, infra-state, CLAUDE.md, Issues, TIL 템플릿) | - | 0주차 Terraform 수정 (12/18~) |
+| 2026-12-21 | Terraform 수정 완료, apply→curl→destroy 검증, 포스트모템(<폴더>/) | 0주차 미착수 → 1주차 병행으로 변경 (당일 완료, SAA 일정 영향 없음) | SAA 강의 시작, tmux 기본 |
