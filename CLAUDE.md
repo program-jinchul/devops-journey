@@ -45,11 +45,11 @@ python python/terraform_boto3.py
 ## Architecture notes
 
 - **Region:** everything is hardcoded to `ap-northeast-2` (Seoul), both the Terraform provider and every boto3 client.
-- **Terraform data flow:** root `main.tf` passes `module.vpc.vpc_id` / `module.vpc.subnet_id` into the `ec2` module. The VPC module builds a single public subnet with an IGW, a route table, and an association. The EC2 module owns its security group (22 restricted to `ssh_allowed_cidr`, passed from root `my_ip_cidr` in the gitignored `terraform.tfvars`; 80 open to 0.0.0.0/0) and a fixed AMI. Modules don't declare their own `terraform`/`provider` blocks. A module variable without a `default` is required and must be passed from the root.
+- **Terraform data flow:** root `main.tf` passes `module.vpc.vpc_id` / `module.vpc.subnet_id` into the `ec2` module. The VPC module builds a single public subnet with an IGW, a route table, and an association. The EC2 module owns its security group (22 restricted to `ssh_allowed_cidr`, passed from root `my_ip_cidr` in the gitignored `terraform.tfvars`; ... 80 open to 0.0.0.0/0) and an AMI looked up by `data.aws_ami.ubuntu` (latest Canonical Ubuntu 24.04 amd64 build; a new build can make plan replace the instance). Modules don't declare their own `terraform`/`provider` blocks. A module variable without a `default` is required and must be passed from the root.
 - **Terraform → Python link:** `python/terraform_boto3.py` shells out to `terraform output instance_id` in `terraform/` and then queries that instance with boto3. That only works if the **root** module exposes `instance_id`. Right now `terraform/outputs.tf` is empty, and only `modules/ec2/outputs.tf` defines it. To fix this, re-export it at the root (`value = module.ec2.instance_id`).
-- `terraform/variables.tf` holds stale root variables (`instance_type`, plus `subnet_id` with a hardcoded old subnet ID) that `main.tf` doesn't use. `main.tf` passes literals into the modules instead.
+- `terraform/variables.tf` declares only `my_ip_cidr` (value in the gitignored `terraform.tfvars`). `main.tf` passes literals into the modules.
 - **Hardcoded resource identifiers** across the Python scripts: EC2 `i-0e36eada750cf6cab` (deleted), RDS `jinchul-db` (deleted), S3 bucket `jinchul-devops-bucket`.
-- **Name tags:** real AWS tags have no `-tf` suffix (e.g. `jinchul-vpc`). The `terraform/` code still sets `jinchul-<resource>-tf`.
+- **Name tags:** `jinchul-<resource>` with no `-tf` suffix (e.g. `jinchul-vpc`).
 - `python/system_monitor.py` and `bash/system_monitor.sh` assume Windows/WSL disk paths (`C:\\`, `/mnt/c`).
 
 ## 규칙
