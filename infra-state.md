@@ -17,9 +17,9 @@
 
 ## 레포 (program-jinchul/devops-journey)
 - 위치: WSL ~/dev/devops-journey
-- 폴더: python/, bash/, aws/, terraform/, TIL/, <포스트모템 폴더>/, .claude/
+- 폴더: python/, bash/, aws/, terraform/, TIL/, postmortems/, .claude/
 - 태그 broken-baseline (73b20e9): Terraform EC2에 접속할 수 없는 상태를 기준점으로 남김. 진단 CLI의 FAIL 테스트용
-- 태그 fixed-baseline (<해시>): 12/21 수정본. apply → curl로 Nginx 응답 확인됨. 진단 CLI의 PASS 테스트용
+- 태그 fixed-baseline (aac5e68): 12/21 수정본. apply → curl로 Nginx 응답 확인됨. 진단 CLI의 PASS 테스트용
 - 시크릿: .env, terraform.tfvars 모두 gitignore 처리
 - Claude Code 규칙은 레포 루트의 CLAUDE.md
 
@@ -31,7 +31,7 @@
 - AMI: data source로 최신 Ubuntu 24.04 amd64 조회 (most_recent라 새 빌드가 나오면 plan에서 인스턴스 교체가 뜰 수 있음)
 - EC2: 퍼블릭 IP 할당, user_data로 Nginx 설치
 - Key Pair: jinchul-web-key (ssh-keygen으로 만든 공개키를 aws_key_pair로 등록, 개인키는 로컬 보관)
-- 루트 outputs: <출력 이름들> (terraform_boto3.py의 instance_id 의존 해결)
+- 루트 outputs: instance_id, public_ip (terraform_boto3.py의 instance_id 의존 해결)
 - 정리 (12/21): 안 쓰는 루트 변수 제거, Name 태그 통일
 
 ## Python 스크립트 상태
