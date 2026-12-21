@@ -24,4 +24,5 @@ module "ec2" {
   subnet_id        = module.vpc.subnet_id
   instance_type    = "t3.micro"
   ssh_allowed_cidr = var.my_ip_cidr
+  public_key_path  = var.public_key_path
 }

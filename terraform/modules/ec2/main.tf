@@ -13,7 +13,9 @@ resource "aws_instance" "main_aws_instance" {
   instance_type          = var.instance_type
   subnet_id              = var.subnet_id
   vpc_security_group_ids = [aws_security_group.main.id]
-
+  key_name = aws_key_pair.main_aws_key_pair.key_name
+  user_data = file("${path.module}/user_data.sh")
+  
   tags = {
     Name = "jinchul-instance"
   }
@@ -46,4 +48,9 @@ resource "aws_security_group" "main" {
   tags = {
     Name = "jinchul-security-group"
   }
+}
+
+resource "aws_key_pair" "main_aws_key_pair" {
+  key_name   = "jinchul-web-key"
+  public_key = file(pathexpand(var.public_key_path))
 }
