@@ -5,3 +5,6 @@ terraform.tfstate.backup
 .claude/settings.local.json
 terraform.tfvars
 __pycache__/
+*.pem
+*.key
+id_*
