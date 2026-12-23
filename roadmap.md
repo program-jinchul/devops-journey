@@ -19,12 +19,13 @@
 | 3 | 1/3~13 | 여행. Anki(영어 + SAA, 하루 15분)와 retell |
 | 4~5 | 1/14~24 | SAA + 모의고사 |
 | 6 | 1/25~31 | SAA 응시 (1월 초에 미리 예약, 일정 변경 가능 기한 확인) |
-| 7~9 | 2/1~21 | 진단 CLI + GitHub Actions CI |
+| 7~9 | 2/1~21 | 진단 CLI + GitHub Actions CI, 코테 하루 1문제 |
 | 10 | 2/22~28 | TODO 정리, README·구성도, 방학 회고 |
 
 연휴(12/24~25, 12/31~1/1)는 평소대로 진행한다.
 
 밀리면 10주차 버퍼부터 쓴다. SAA 응시가 1주 밀리면 진단 CLI·CI는 2/8~28로 이동하고, TODO 정리(Issues)와 README 구성도는 3학년 1학기로 넘긴다. README 본문(무엇/왜/결과, 사용법)과 방학 회고는 유지한다.
+버퍼가 부족하면 코테를 가장 먼저 멈춘다.
 
 ## 단계별 범위와 완료 기준
 
@@ -46,9 +47,11 @@
 - 작업 방식: feature 브랜치 → PR → 셀프 리뷰 → merge. 시작할 때 main에 branch protection
 - 완료 기준: broken-baseline 상태에서 FAIL, 수정본에서 PASS 확인, 테스트 통과, 포스트모템 1개(영어)
 
-### 7~9주차: GitHub Actions CI
-- 범위: terraform fmt -check, terraform validate, black --check, python -m unittest
-- 완료 기준: PR에서 CI가 돌고, 일부러 포맷을 깨뜨렸을 때 CI가 실패하는 것 확인, 테스트를 일부러 깨뜨렸을 때도 CI가 실패하는 것 확인
+### 7~9주차: 코테 (Python)
+- 하루 1문제, 30~45분. 프로그래머스 Lv1부터 시작, Lv2를 막힘없이 풀면 백준 실버로
+- 완료 기준: 2/21까지 Lv2 문제를 도움 없이 풀 수 있는 상태
+- 막힌 자료구조는 python-ds 레포에서 직접 구현
+- 일정이 밀리면 코테를 먼저 멈춘다 (CLI 우선)
 
 ### 10주차: 마무리
 - Issues 처리, README를 "무엇을 / 왜 / 결과" 형식으로 정리, 구성도, 방학 회고
@@ -65,9 +68,11 @@ GitHub Issues로 관리 (4개 등록됨, 2026-12-12)
 ## 3학년 이후
 - K8s/EKS (스토리지구조 수업 minikube·PVC 실습에서 이어서), Terraform 원격 state, Prometheus/Grafana, Docker 심화
 - Java 수업(3학년): 나중에 Java 앱을 Docker·CI/CD 실습 대상으로 활용
+- 코테: 학기 중 하루 1문제 루틴 유지
 
 ## 진행 기록
 | 날짜 | 한 것 | 막힌 것 | 다음 |
 |---|---|---|---|
 | 2026-12-12 | 프로젝트 세팅 완료 (지침, roadmap, infra-state, CLAUDE.md, Issues, TIL 템플릿) | - | 0주차 Terraform 수정 (12/18~) |
 | 2026-12-21 | Terraform 수정 완료, apply→curl→destroy 검증, 포스트모템(postmortems/) | 참조에 따옴표 붙이는 실수 2회, 커밋 없는 상태에서 --amend로 이전 커밋 덮어씀 → reflog + reset --soft로 복구(push 전) | SAA 강의 시작 (비고: 0주차 미착수 → 1주차 병행, 당일 완료, SAA 일정 영향 없음) |
+| 2026-12-23 | SAA 1일차: ELB·ASG·RDS(Multi-AZ/Read Replica)·SQS 개념·문제, ALB+ASG 자가 복구 실습(헬스체크 타입 EC2 → ELB 수정 재현), 리소스 정리 | - | SAA 2일차, 교재 구매 |
