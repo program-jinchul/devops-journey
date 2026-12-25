@@ -73,7 +73,18 @@ GitHub Issues로 관리 (4개 등록됨, 2026-12-12)
 ## 진행 기록
 | 날짜 | 한 것 | 막힌 것 | 다음 |
 |---|---|---|---|
+
 | 2026-12-12 | 프로젝트 세팅 완료 (지침, roadmap, infra-state, CLAUDE.md, Issues, TIL 템플릿) | - | 0주차 Terraform 수정 (12/18~) |
+
 | 2026-12-21 | Terraform 수정 완료, apply→curl→destroy 검증, 포스트모템(postmortems/) | 참조에 따옴표 붙이는 실수 2회, 커밋 없는 상태에서 --amend로 이전 커밋 덮어씀 → reflog + reset --soft로 복구(push 전) | SAA 강의 시작 (비고: 0주차 미착수 → 1주차 병행, 당일 완료, SAA 일정 영향 없음) |
+
 | 2026-12-23 | SAA 1일차: ELB·ASG·RDS(Multi-AZ/Read Replica)·SQS 개념·문제, ALB+ASG 자가 복구 실습(헬스체크 타입 EC2 → ELB 수정 재현), 리소스 정리 | - | SAA 2일차, 교재 구매 |
+
 | 2026-12-24 | SAA 2일차: 디커플링(SQS·SNS·팬아웃), Route 53, DR·백업 개념·문제, D2 핵심 범위 1회독. SNS→SQS 팬아웃 CLI 실습(큐 접근 정책 누락 재현→수정), 리소스 정리 | - | SAA 3일차, Udemy 강의 결제 |
+
+2026-12-25 SAA 3일차
+- D4 비용 최적화: 1회독
+- D3 Part 1 스토리지: 9.5/10
+- D3 Part 2 캐싱: 7/10 (10번 힌트)
+- 재출제: Write-Through vs Lazy Loading, DAX와 strongly consistent read, Instance Store 데이터 소실 이유
+- 다음: D3 Part 3 (DB·컴퓨팅 선택, Kinesis·분석)
