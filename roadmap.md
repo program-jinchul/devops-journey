@@ -82,9 +82,6 @@ GitHub Issues로 관리 (4개 등록됨, 2026-12-12)
 
 | 2026-12-24 | SAA 2일차: 디커플링(SQS·SNS·팬아웃), Route 53, DR·백업 개념·문제, D2 핵심 범위 1회독. SNS→SQS 팬아웃 CLI 실습(큐 접근 정책 누락 재현→수정), 리소스 정리 | - | SAA 3일차, Udemy 강의 결제 |
 
-2026-12-25 SAA 3일차
-- D4 비용 최적화: 1회독
-- D3 Part 1 스토리지: 9.5/10
-- D3 Part 2 캐싱: 7/10 (10번 힌트)
-- 재출제: Write-Through vs Lazy Loading, DAX와 strongly consistent read, Instance Store 데이터 소실 이유
-- 다음: D3 Part 3 (DB·컴퓨팅 선택, Kinesis·분석)
+| 2026-12-25 | SAA 3일차: D4 비용 최적화 1회독, D3 Part 1 스토리지 9.5/10, Part 2 캐싱 7/10. 실습: CloudFront stale 캐시 재현→Invalidation으로 복구, 파일명 버전으로 재발 방지 검증. TIL, 포스트모템 | 캐싱 10번 힌트. 재출제: Write-Through vs Lazy Loading, DAX와 strongly consistent read, Instance Store 데이터 소실 이유 | D3 Part 3(DB·컴퓨팅 선택, Kinesis·분석) | 실습: CloudFront stale 캐시 재현→Invalidation으로 복구, 파일명 버전으로 재발 방지 검증. TIL, 포스트모템
+
+| 2026-12-26 | SAA 4일차: D3 Part 3(DB·컴퓨팅 선택, Kinesis·분석) 10/10, D1 Secure 1차 3/10 → 개념 정리 후 2차 6.5/10. 실습: 버킷 정책 명시적 Deny로 AccessDenied 재현→원인 확인→정책 제거로 복구(CLI). TIL, 포스트모템 | D1 2번(SCP 몰라서 못 풂), 10번(절반). 재출제: SCP, CloudTrail vs VPC Flow Logs, Identity Center vs Cognito, AccessDenied vs timeout 구분 | D1 약점 재확인, 누적 오답 섞어서 재출제 |
