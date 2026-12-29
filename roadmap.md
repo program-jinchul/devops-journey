@@ -89,3 +89,5 @@ GitHub Issues로 관리 (4개 등록됨, 2026-12-12)
 | 2026-12-27 | SAA 5일차: 누적 오답 재출제 7.5/10, 서버리스(API Gateway·EventBridge·Step Functions) 9/10, 컨테이너(ECS·EKS·Fargate) 8/10 | 재출제: Lazy Loading vs Write-Through, GuardDuty/Macie/WAF, ASG 로그 보관, WebSocket API, 오래 걸리는 작업 비동기 처리, 헬스 체크 유예 시간, Fargate vs EC2 방식 | 마이그레이션(DMS, SCT) → 관리(CloudFormation, Control Tower) → D1 10문항 → 모의고사 1회 |
 
 | 2026-12-28 | SAA 6일차: 마이그레이션(DMS·SCT)+관리(CloudFormation·Control Tower) 7/10, D1 Secure 3차 8/10. 실습: Terraform drift 재현(CLI로 443 수동 추가→apply 때 삭제돼 장애 재발)→코드에 반영, plan "No changes" 확인. TIL, 포스트모템 | D1 6·10번 몰라서 못 풂. 재출제: DMS vs SCT, drift, SCP(예방) vs Config(탐지), Shield Standard/Advanced, kms:Decrypt, CloudTrail vs Config | 모의고사 1회 → 약점 확인 → 응시일 판단 |
+
+| 2026-12-29 | SAA 7일차: VPC 점검 4/5, 보충 묶음(S3 성능·이벤트, DynamoDB 인덱스·Streams·TTL, 엣지 함수, MQ, Directory Service, AI/ML) 8/10, 개념정리 노트 20~23장 추가(52쪽) | 재출제: RAM 서브넷 공유, CloudFront Functions vs Lambda@Edge, S3 이벤트 무한 반복 | 모의고사 1회(65문항, 130분) → 약점 확인 → 응시일 판단 |
